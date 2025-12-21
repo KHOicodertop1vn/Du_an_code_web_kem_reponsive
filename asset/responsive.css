@@ -9,20 +9,17 @@
     margin-right: auto;
     margin-left: auto;
   }
-  /* .header .header__body .header__menu{
-    display: none;
-  } */
   footer {
     width: 100%;
   }
-  .header .header__body .header-menu__content {
-    display: none;
-  }
   .header .header__body {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* Sửa lại layout header chút cho gọn */
+    gap: 20px;
+    padding: 20px 0;
   }
-
+  
+  /* Ẩn bớt ảnh trang trí để đỡ rối */
   .contact .contact__box img {
     display: none;
   }
@@ -35,14 +32,24 @@
     height: auto;
     margin-left: 10px;
   }
+  .service .service-item .service-item__action{
+    margin-top: 20px;
+  }
 }
-
+/* @media screen and (max-width: 992px){
+  .contact .contact{
+    transition:0.5s ease;
+  }
+  .contact .contact__box:focus-within{
+    background: url(./img/sharigan/From\ KlickPin\ CF\ Pin\ by\ Lalau\ on\ Pins\ by\ you\ in\ 2025\ _\ Itachi\ uchiha\ Itachi\ UchihaLalau\ avatar\ link.gif) center/cover;
+    background-size: 90%;
+  }
+}  */
 /* --- 2. Tablet Portrait (Dưới 992px) --- */
-
 @media screen and (max-width: 992px) {
   /* Common */
   html {
-    font-size: 55%; /* Giảm nhẹ cỡ chữ tổng thể */
+    font-size: 55%; 
   }
   .common--top .common-desc {
     text-align: start;
@@ -56,42 +63,41 @@
 
   .common--top .common-desc {
     width: 100%;
+    text-align: center; /* Căn giữa text mô tả */
   }
-
+  .common--top .common-desc {
+    text-align: start;
+  }
   /* Header */
   .header .header__body {
     flex-direction: column;
     gap: 20px;
+    position: relative;
   }
 
-  .header {
-    top: -60px;
-  }
   .header .header__body .header__navigation ul {
     gap: 20px;
     flex-wrap: wrap;
     justify-content: center;
   }
-  .header .header__body {
-    position: relative;
-  }
+
   .banner .banner__right-col {
     display: none;
   }
+  /* Ẩn menu mobile content ở tablet để tránh hiện đè */
   .header .header__body .header-menu__content {
     display: none;
   }
-  .header .header__body
+
   /* Main Banner */
   main .main__body {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
-
   main .main__body .main__left-col {
     width: 100%;
-    align-items: center; /* Căn giữa nút bấm */
+    align-items: center; 
   }
 
   main .main__body .main__right-col img {
@@ -99,10 +105,11 @@
     height: auto;
     margin-top: 40px;
   }
-  /*  */
+  
   main .main__body .main__left-col .btn-book {
-    align-self: flex-start;
+    align-self: center; /* Căn giữa nút */
   }
+
   /* Show Brand */
   .show_brand .show_brand__body {
     flex-wrap: wrap;
@@ -113,7 +120,7 @@
   /* Services */
   .service .service-list {
     grid-template-columns: 1fr; /* Chuyển về 1 cột */
-    grid-template-rows: auto; /* Chiều cao tự động */
+    grid-template-rows: auto; 
     height: auto;
   }
 
@@ -136,7 +143,7 @@
   }
 
   .banner .banner__body .banner__right-col .banner__img {
-    position: static; /* Bỏ vị trí tuyệt đối */
+    position: static; 
     margin-top: 40px;
     width: 100%;
     max-width: 300px;
@@ -152,7 +159,7 @@
 
   .case-study .case-study__list .line {
     width: 100%;
-    height: 2px; /* Chuyển line dọc thành ngang */
+    height: 2px; 
   }
 
   /* Team */
@@ -162,19 +169,19 @@
     height: auto;
   }
 
-  /* Contact */
+  /* Contact - FIX LỖI TRÀN MÀN HÌNH NHƯNG GIỮ ANIMATION */
   .contact .contact__box {
     flex-direction: column;
-    overflow: hidden; /* Ẩn phần thừa nếu ảnh tràn */
+    overflow: hidden; 
   }
 
   .contact .contact__box .contact__img {
-    display: none; /* Ẩn ảnh trang trí bên phải để gọn */
+    display: none; 
   }
 
   .contact .contact__box .box__input {
     width: 100%;
-    margin: 40px 0;
+    margin: 40px 0; /* Reset margin left để không bị lệch */
     padding: 0 20px;
   }
 
@@ -197,45 +204,56 @@
   footer .footer__middle--info {
     flex-direction: column;
     gap: 40px;
+    align-items: center;
+  }
+  footer .footer__middle--info .footer__middle--left-col {
+      text-align: center;
   }
 }
 
-/* ========================================= (786px)=========================== */
+/* ========================================= MOBILE (768px) =========================== */
 @media screen and (max-width: 768px) {
-  /* Header Nav */
-  .header .header__body .header__navigation ul {
-    flex-direction: column;
+  /* Ẩn nav desktop */
+  .header .header__body .header__navigation {
+    display: none;
   }
+  
   .header {
     margin-top: 0;
     margin-bottom: 0;
   }
-  .header .header__body .header__navigation ul li a {
-    font-size: 2rem;
+
+  /* HIỂN THỊ NÚT MENU VÀ XỬ LÝ CLICK */
+  .menu__box {
+      display: block !important; /* Bắt buộc hiện nút menu */
+      cursor: pointer;
   }
   .header .header__body .header__menu {
     width: 32px;
-    position: absolute;
-    top: 40px;
-    left: 0;
-    cursor: pointer;
+    margin-top: 0; /* Reset margin */
   }
+
+  /* MENU CONTENT */
   .header .header__body .header-menu__content {
+    display: block !important; /* Hiện lại block để transition chạy */
     width: 80%;
     height: 100vh;
-    background-color: rgb(206, 206, 206);
+    background-color: rgb(255, 255, 255); /* Chuyển màu trắng cho dễ nhìn, hoặc giữ xám tùy bạn */
     position: fixed;
     z-index: 999;
     top: 0;
-    inset: 0;
     transition: 0.5s ease-in-out;
     padding: 40px;
-    left: -80%;
+    left: -100%; /* Giấu hẳn sang trái */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
   }
+
   .header .header__body .header-menu__content .top--menu__mobie {
     display: flex;
     justify-content: space-between;
+    align-items: center;
   }
+  /* Nút thoát - Giữ nguyên logic cũ */
   .header .header__body .header-menu__content .top--menu__mobie .btn-exit {
     border-radius: 50%;
     background-color: rgb(206, 206, 206);
@@ -245,11 +263,7 @@
     width: 40px;
     height: 40px;
   }
-  .header
-    .header__body
-    .header-menu__content
-    .top--menu__mobie
-    .btn-exit::after {
+  .header .header__body .header-menu__content .top--menu__mobie .btn-exit::after {
     content: "";
     background: url(./img/logo/png-clipart.png) center/cover;
     width: 30px;
@@ -260,49 +274,32 @@
     transition: 0.5s;
     transform: rotate(0deg);
   }
+  .header__menu{
+    position: absolute;
+    left: 0;
+    top: 40px;
+  }
+  /* Animation xoay nút exit */
   #menu__checkbox:checked ~ .header-menu__content .btn-exit::after {
     transform: rotate(360deg);
   }
-  /* ================================================== navigation=============== */
+
+  /* Navigation Links */
   .header .header__body .header-menu__content .bot--menu__mobie ul {
     display: flex;
     flex-direction: column;
-    margin-top: 100px;
+    margin-top: 50px;
+    gap: 30px;
   }
-  .header .header__body .bot--menu__mobie ul {
-    display: flex;
-    gap: 40px;
-    align-items: center;
-  }
+  
   .header .header__body .bot--menu__mobie ul li a {
     position: relative;
     color: black;
-    font-weight: 400;
-    font-size: 18px;
-  }
-  .header .header__body .bot--menu__mobie ul li:hover a {
-    text-shadow: 1px 0 0 black;
-  }
-  .btn .btn-request {
-    color: black;
-    line-height: 28px;
-  }
-  .btn {
-    width: 231px;
-    padding: 18.5px 10px;
-    border: 1px solid;
-    border-radius: 14px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .btn:hover {
-    opacity: 0.5;
-  }
-  .header .header__body .header__menu {
-    margin-top: 11px;
+    font-weight: 500;
+    font-size: 20px;
   }
 
+  /* Animation gạch chân link */
   .header .header__body .bot--menu__mobie ul li a:not(.btn-request)::after {
     position: absolute;
     content: "";
@@ -314,21 +311,15 @@
     left: 1.5px;
     transition: all 0.5s ease;
   }
-  .header
-    .header__body
-    .bot--menu__mobie
-    ul
-    li:hover
-    a:not(.btn-request)::after {
+  .header .header__body .bot--menu__mobie ul li:hover a:not(.btn-request)::after {
     width: 100%;
   }
-  .header .header__body .header-menu__content img {
-    flex-shrink: 0;
-  }
-  /* kiem tra neu checkbox duoc tich thi hien thi menu-overlay len */
+
+  /* LOGIC CHECKBOX MENU */
   #menu__checkbox:checked ~ .menu-overlay {
     opacity: 1;
     visibility: visible;
+    display: block !important;
   }
   #menu__checkbox:checked ~ .header-menu__content {
     left: 0;
@@ -341,7 +332,8 @@
     opacity: 0;
     visibility: hidden;
   }
-  /* Main Text */
+  
+  /* === MAIN & SERVICES === */
   main .main__body .main__left-col .header {
     font-size: 4rem;
     line-height: 1.2;
@@ -350,19 +342,18 @@
     display: none;
   }
   main .main__body .main__left-col .btn {
-    align-self: flex-start;
+    align-self: center;
   }
-  /* service */
+  
+  /* Service Item */
   .service .service-item .service-item__img {
     display: none;
   }
-  .common--top .common-desc {
-    text-align: start;
-  }
   .service .service-item {
-    width: 300px;
-    height: 250px;
-    flex-shrink: 12;
+    width: 100%; /* Fix width cứng thành 100% để không tràn */
+    height: auto;
+    flex-direction: column;
+    padding: 30px;
   }
   .service .service-list {
     place-items: center;
@@ -370,69 +361,72 @@
   .banner .banner__body .banner__right-col {
     display: none;
   }
+
   /* Team */
   .team .team-list {
-    grid-template-columns: 1fr; /* Về 1 cột duy nhất */
+    grid-template-columns: 1fr; 
   }
   .team .team__button {
     justify-content: center;
   }
+
   /* Testimonials */
   .testimonial .testimonial-content {
     height: auto;
     padding: 40px 20px;
   }
-
   .testimonial .testimonial-content .testimonial__list {
     flex-direction: column;
-    overflow-x: hidden; /* Tạm thời tắt slide ngang, xếp chồng dọc */
+    overflow-x: hidden; 
     width: 100%;
   }
-
   .testimonial .testimonial-content .testimonial__box {
     width: 100%;
     height: auto;
   }
-
   .testimonial .testimonial-content .testimonial__action {
     width: 100%;
     justify-content: center;
   }
   .testimonial .testimonial-content .testimonial__action .star__group {
-    visibility: hidden;
+    visibility: hidden; /* Giữ theo code cũ */
   }
-  /* Working Process */
+
+  /* === WORKING PROCESS (GIỮ NGUYÊN ANIMATION) === */
   .working-process .working-list .working-item {
     height: auto;
     padding: 30px;
     flex-direction: column;
     text-align: center;
     gap: 20px;
+    position: relative;
+    overflow: hidden; /* Thêm cái này để animation không làm tràn trang */
   }
 
   .working-process .working-list .working-item__content {
     flex-direction: column;
-  }
-  .working-process .working-list .working-item__content {
     position: static;
   }
-  .working-process .working-list .working-item {
-    position: relative;
-  }
+
+  /* Vị trí Sharigan trên mobile */
   .working-process .working-list .working-item__content::before {
-    top: 90px;
-    left: 42%;
+    top: 35%; /* Căn chỉnh lại vị trí cho cân đối */
+    left: 50%;
+    margin-left: -30px; /* Căn giữa */
+    margin-top: -30px;
   }
-  .working-process
-    .working-list
-    .working-item:hover
-    .working-item__content::before {
+
+  /* Animation Trigger - GIỮ NGUYÊN */
+  .working-process .working-list .working-item:hover .working-item__content::before {
     animation: zoomRotateIn_2 0.8s ease forwards,
       rotateLoop_2 0.8s ease 0.8s infinite;
   }
+  
   .working-process .working-list .working-item .working-item__number {
     font-size: 40px;
   }
+
+  /* KEYFRAMES RIÊNG CHO MOBILE - GIỮ NGUYÊN */
   @keyframes zoomRotateIn_2 {
     0% {
       transform: scale(0) rotate(0deg);
@@ -456,11 +450,16 @@
       transform: rotate(360deg);
     }
   }
+
   /* Footer Input */
   footer .footer__middle--info .footer__middle--right-col {
     padding: 30px 20px;
     flex-direction: column;
     width: 100%;
+  }
+
+  footer .footer__middle--info .footer__middle--right-col .input {
+      width: 100%;
   }
 
   footer .footer__middle--info .footer__middle--right-col .input input {
@@ -478,4 +477,12 @@
     padding-bottom: 20px;
     padding-top: 20px;
   }
+}
+
+/* Fix lỗi cho màn hình rất nhỏ (dưới 480px) */
+@media screen and (max-width: 480px) {
+    .contact .contact__box .radio__group {
+        flex-direction: column;
+        gap: 15px;
+    }
 }
